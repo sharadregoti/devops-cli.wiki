@@ -22,8 +22,8 @@ kube_configs:
     # The path to the kubeconfig file, It should be an absolute path
     path: "/home/sharad/dev2.kubeconfig"
     contexts: 
-        # All the plugins in the given kube-config file will be automatically loaded.
-        # But if you want to change certain settings, such as the below one. You can specify the context name & specific fields to override the settings
+        # All the contexts in the given kube-config file will be automatically loaded.
+        # But if you want to change certain supported settings for a context, such as the below one. You can specify the context name & specific fields to override the settings
       - name: "default"
         # The following namespace will be shown by default, when devops-cli connects to this cluster
         default_namespaces_to_show: 
