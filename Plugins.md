@@ -37,3 +37,4 @@ kube_configs:
 3. Authentication is managed via files & files only, to connect to a K8s cluster. You need to specify path to the valid kube config file.
 4. To use kube-config files other than the default location. You can update `config.yaml` of the plugin & specify the path to the kube-config file. See the above example config.
 
+# Writing your own plugin
