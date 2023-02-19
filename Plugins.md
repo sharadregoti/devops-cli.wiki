@@ -1,3 +1,5 @@
+# Basic Info
+
 ## What is a plugin
 A plugin is a separate process, which get loaded by the core binary. The plugin interacts with some entity & sends the result back to the core binary. 
 
@@ -6,6 +8,40 @@ All plugins are installed at `$HOME/.devops/plugins/<plugin-name>`
 
 ## Plugin Configuration
 Plugins are written independent of the core binary. There internal working varies upon the implementation & they just have to satisfy the GRPC contract to make it work with core binary. So a plugin may or may not have a configuration option.
+
+## Terminologies & Mapping of terminology with UI
+* **Resource Types**
+These are the resource a system exposes or uses. 
+
+    For example: 
+    * Kubernetes has (Pods, Configmaps, Deployments etc...)
+    * Helm has (Charts, Releases, Repositories etc...)
+    * Gitlab has (Pipelines etc...)
+
+* **Resource**
+These are instances of a resource.
+* Isolators (Grouping of resource types)
+Every resource type is isolated using some kind of constraint. Regardless, a plugin may or may not have isolators.
+
+    For example: 
+    * Kubernetes has `Namespaces`
+    * Helm has `Namespaces`
+    * AWS has `regions`
+
+* Normal Actions (CRUD)
+These are the basic CRUD operations that can be performed on a resources.
+
+* Specific Actions 
+Every resource an have a specific action. A specific action is some kind of operation that can be only performed on that resource
+
+    For example: 
+    * Kubernetes has (describe on pods, shell on pods etc...)
+    * Helm has (viewing values of a release, viewing resources installed by a release)
+
+Mapping With UI
+
+## Specific actions In detail
+
 
 # Available Plugins
 
