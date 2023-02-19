@@ -31,7 +31,7 @@ Every resource type is isolated using some kind of constraint. Regardless, a plu
     * AWS has `regions`
 
 * Normal Actions (CRUD)
-These are the basic CRUD operations that can be performed on a resources.
+These are the basic CRUD operations that can be performed on a resources. End user does not have any control on this operation. It upto the implementator of plugin on what operation he supports.
 
 * Specific Actions 
 Every resource an have a specific action. A specific action is some kind of operation that can be only performed on that resource
@@ -39,6 +39,8 @@ Every resource an have a specific action. A specific action is some kind of oper
     For example: 
     * Kubernetes has (describe on pods, shell on pods etc...)
     * Helm has (viewing values of a release, viewing resources installed by a release)
+
+End user can customize according to their need. We see this in more detail next.
 
 ## Mapping With UI
 ![devops-cli](https://user-images.githubusercontent.com/24411676/219943016-cbcaacd7-443f-4e33-84e9-41854b818995.png)
