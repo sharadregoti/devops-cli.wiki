@@ -48,6 +48,8 @@ End user can customize according to their need. We see this in more detail next.
 ## Resource Level Configuration
 In the above image, you can see `resources` is a table. The rows & columns of this table is customizable. And this is done via configuration file that exists at `$HOME/.devops/plugins/<plugin-name>/resource_config/<resource-name>.yaml`.
 
+Note: The existence of this configuration file. Is dependent on plugin implementation. It may or may not exits for all plugins.
+
 Example Configuration:
 
 ```
@@ -81,9 +83,11 @@ styles:
 ```
 
 **Working**
-Let's say for a given resource, The above is the configuration. This will render a table with columns `namespaces, name, status, age`. And the values of each resource will be extracted from the a JSON object (NOTE: A resource read from a plugin, is expected to be in object type). 
+Let's say for a given resource, The above is the configuration. This will render a table with columns `namespaces, name, status, age`. And the values of each resource will be extracted from the resource JSON object (NOTE: A resource read from a plugin, is expected to be in object type). 
 
 Under the hood we use this library to extract values from the JSON object. As per the key specified in json_paths.[*].path [Library](https://github.com/tidwall/gjson).
+
+The `output_format` field specifies how to render the column value. It is equivalent to many programming language printf() statements. You specify formatters like `%s-some-test/%s`. The %s will be replaces by value from the evaluation of json_paths.[*].path. Note the number of formatters should be equal to number of json_paths array. By default if no formatter is specified, The value of json_paths evaluation will be overriden. And only the last value will be taken
 
 ## Specific actions In detail
 As I said end user can customize these action according to their need
