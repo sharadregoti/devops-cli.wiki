@@ -87,10 +87,57 @@ Let's say for a given resource, The above is the configuration. This will render
 
 Under the hood we use this library to extract values from the JSON object. As per the key specified in json_paths.[*].path [Library](https://github.com/tidwall/gjson).
 
-The `output_format` field specifies how to render the column value. It is equivalent to many programming language printf() statements. You specify formatters like `%s-some-test/%s`. The %s will be replaces by value from the evaluation of json_paths.[*].path. Note the number of formatters should be equal to number of json_paths array. By default if no formatter is specified, The value of json_paths evaluation will be overriden. And only the last value will be taken
+The `output_format` field specifies how to render the column value. It is equivalent to many programming language printf() statements. You specify formatters like `%s-some-test/%s`. The %s will be replaces by value from the evaluation of json_paths.[*].path. Note the number of formatters should be equal to number of json_paths array. By default if no formatter is specified, The value of json_paths evaluation will be overriden. And only the last value will be taken.
+
+The `styles` field is used to specify the row color to be rendered. The default color is skyblue. The row color can be rendered upon various conditions. These conditions are similar to what you write in if-else statement in programming languages. Entire JSON object of the resource under operation is available for evaluation of condition. 
+
+Under the hood we use the following library for evaluation conditions [Library](https://github.com/antonmedv/expr).
 
 ## Specific actions In detail
-As I said end user can customize these action according to their need
+As I said end user can customize these action according to their need.
+
+### How specific actions work?
+Every specific action executes a script provided by user. This config can be found in the same resource configuration file.
+The unique thing about these scripts is that, The value of the current resource is available via templating. Meaning before executing the actual script. A template is executed, which has access to entire resource object under operation. The result of template execution is a final script. That will be executed.
+
+### Example Specific Action
+```
+  - name: "describe"
+    key_binding: "d"
+    execution:
+      cmd: |
+        #!/bin/bash
+        kubectl describe {{.resourceType}} {{.resourceName}} -n {{.isolatorName}} --kubeconfig {{.authPath}} --context {{.authName}}
+    output_type: "string"
+```
+
+The `output_type` field can be of 4 types: 
+* **nothing**
+This is used, When the stdout output of script is not of any value, But the actual execution is.
+For example: Kubernetes Port Forward
+
+* **string**
+This is used, When the stdout output of script has to be seen, when it is executed.
+
+NOTE: The script cannot be a long running process here. If it is a long running script, the server will get stuck till the script is complete & wait for it to return string result.
+
+* **stream**
+This is used, When the stdout output of script has to be seen & it output is generated continuously endlessly, when it is executed.
+For example: Viewing Live Logs of Application / Kubernetes Pods Logs
+
+* **bidirectional**
+This is used, When you not only have to view the output, but also interact with via stdin (give input).
+For example: SSH into node / Getting shell of kubernetes pod
+
+### Available Template Variables
+```
+resourceType = Current resource type under operation
+resourceName = Current resource name under operation
+isolatorName = Current isolator name under operation
+authPath = Path to the plugin specific authentication file
+authName = Context/Profile name in that authentication file
+```
+
 
 # Available Plugins
 
