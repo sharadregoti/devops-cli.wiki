@@ -32,7 +32,7 @@ kube_configs:
 ```
 
 ### How does K8s plugin, manage authentication with K8s clusters & manage context?
-1. By default, when the plugin starts. It loads the default kube-config file found at `$HOME/.kube/config`
+1. By default, when the plugin starts. It loads the default kube-config file found at `$HOME/.kube/config` & all the contexts in it.
 2. This plugin does not use environment variables or command line flags to load authentication credentials.
 3. Authentication is managed via files & files only, to connect to a K8s cluster. You need to specify path to the valid kube config file.
 4. To use kube-config files other than the default location. You can update `config.yaml` of the plugin & specify the path to the kube-config file. See the above example config.
