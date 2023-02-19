@@ -45,9 +45,48 @@ End user can customize according to their need. We see this in more detail next.
 ## Mapping With UI
 ![devops-cli](https://user-images.githubusercontent.com/24411676/219943016-cbcaacd7-443f-4e33-84e9-41854b818995.png)
 
+## Resource Level Configuration
+In the above image, you can see `resources` is a table. The rows & columns of this table is customizable. And this is done via configuration file that exists at `$HOME/.devops/plugins/<plugin-name>/resource_config/<resource-name>.yaml`.
+
+Example Configuration:
+
+```
+operations:
+  - name: "namespace"
+    json_paths: 
+    - path: "metadata.namespace"
+    output_format: ""
+  - name: "name"
+    json_paths: 
+    - path: "metadata.name"
+    output_format: ""
+  - name: "status"
+    json_paths: 
+    - path: "status.phase"
+    output_format: ""
+  - name: "age"
+    json_paths: 
+    - path: "metadata.creationTimestamp|@age"
+    output_format: ""
+styles:
+  - row_background_color: mediumpurple
+    conditions:
+    - 'status.phase == "Terminating"'
+  - row_background_color: lightskyblue
+    conditions:
+    - 'status.phase == "Active"'
+  - row_background_color: lightskyblue
+    conditions:
+    - 'status.phase == "NA"'
+```
+
+**Working**
+Let's say for a given resource, The above is the configuration. This will render a table with columns `namespaces, name, status, age`. And the values of each resource will be extracted from the a JSON object (NOTE: A resource read from a plugin, is expected to be in object type). 
+
+Under the hood we use this library to extract values from the JSON object. As per the key specified in json_paths.[*].path [Library](https://github.com/tidwall/gjson).
 
 ## Specific actions In detail
-
+As I said end user can customize these action according to their need
 
 # Available Plugins
 
