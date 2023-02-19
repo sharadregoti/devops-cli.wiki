@@ -1,21 +1,39 @@
 ## What is a plugin
 A plugin is a separate process, which get loaded by the core binary. The plugin interacts with some entity & sends the result back to the core binary. 
 
+## Where is a plugin installed on my machine?
+All plugins are installed at `$HOME/.devops/plugins/<plugin-name>`
+
 ## Plugin Configuration
 Plugins are written independent of the core binary. There internal working varies upon the implementation & they just have to satisfy the GRPC contract to make it work with core binary. So a plugin may or may not have a configuration option.
 
 # Available Plugins
 
 ## Kubernetes
+Interacts with Kubernetes API
 
 ### Configuration
+Example k8s plugin configuration, You can find/create the configuration file at `$HOME/.devops/plugins/kubernetes/config.yaml`
+
 ```
 kube_configs:
+    # Human readable name to identify the kubeconfig file in UI.
   - name: aws-dev-cluster
+    # The path to the kubeconfig file, It should be an absolute path
     path: "/home/sharad/dev2.kubeconfig"
     contexts: 
+        # All the plugins in the given kube-config file will be automatically loaded.
+        # But if you want to change certain settings, such as the below one. You can specify the context name & specific fields to override the settings
       - name: "default"
+        # The following namespace will be shown by default, when devops-cli connects to this cluster
         default_namespaces_to_show: 
           - "default"
           - "dev"
 ```
+
+### How does K8s plugin, manage authentication with K8s clusters & manage context?
+1. By default, when the plugin starts. It loads the default kube-config file found at `$HOME/.kube/config`
+2. This plugin does not use environment variables or command line flags to load authentication credentials.
+3. Authentication is managed via files & files only, to connect to a K8s cluster. You need to specify path to the valid kube config file.
+4. To use kube-config files other than the default location. You can update `config.yaml` of the plugin & specify the path to the kube-config file. See the above example config.
+
