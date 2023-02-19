@@ -1,4 +1,4 @@
-# What is a plugin
+## What is a plugin
 Every 
 
 # How plugins are loaded?
