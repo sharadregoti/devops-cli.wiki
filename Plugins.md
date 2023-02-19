@@ -100,6 +100,8 @@ As I said end user can customize these action according to their need.
 Every specific action executes a script provided by user. This config can be found in the same resource configuration file.
 The unique thing about these scripts is that, The value of the current resource is available via templating. Meaning before executing the actual script. A template is executed, which has access to entire resource object under operation. The result of template execution is a final script. That will be executed.
 
+We use Golang templates under the hood.
+
 ### Example Specific Action
 ```
   - name: "describe"
@@ -136,6 +138,7 @@ resourceName = Current resource name under operation
 isolatorName = Current isolator name under operation
 authPath = Path to the plugin specific authentication file
 authName = Context/Profile name in that authentication file
+resource = entire resource object
 ```
 
 
