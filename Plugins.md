@@ -38,7 +38,9 @@ Every resource an have a specific action. A specific action is some kind of oper
     * Kubernetes has (describe on pods, shell on pods etc...)
     * Helm has (viewing values of a release, viewing resources installed by a release)
 
-Mapping With UI
+## Mapping With UI
+![devops-cli](https://user-images.githubusercontent.com/24411676/219943016-cbcaacd7-443f-4e33-84e9-41854b818995.png)
+
 
 ## Specific actions In detail
 
