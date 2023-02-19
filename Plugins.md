@@ -10,6 +10,8 @@ All plugins are installed at `$HOME/.devops/plugins/<plugin-name>`
 Plugins are written independent of the core binary. There internal working varies upon the implementation & they just have to satisfy the GRPC contract to make it work with core binary. So a plugin may or may not have a configuration option.
 
 ## Terminologies & Mapping of terminology with UI
+Devops CLI has created some terminolgies to make it easier to work with plugins & UI. Below is the list of them.
+
 * **Resource Types**
 These are the resource a system exposes or uses. 
 
